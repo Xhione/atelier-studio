@@ -1,0 +1,85 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  DEMO
+}
+
+enum Category {
+  RESIDENTIAL
+  HOSPITALITY
+  WORKSPACE
+}
+
+enum InquiryStatus {
+  NEW
+  REPLIED
+  ARCHIVED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         Role     @default(ADMIN)
+  createdAt    DateTime @default(now())
+}
+
+/// A project in the studio's portfolio. Edited in the admin panel.
+model Project {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  title     String
+  category  Category
+  location  String
+  year      Int
+  area      String   @default("")
+  scope     String   @default("")
+  summary   String   @default("")
+  /// Paragraphs separated by an empty line
+  story     String   @default("")
+  /// Image URLs: Unsplash for the sample projects, /media/<id> for uploaded photos
+  cover     String
+  gallery   String[]
+  published Boolean  @default(true)
+  position  Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([published, position])
+}
+
+/// Photos uploaded in the admin panel, stored as WebP in the database (no extra storage service needed).
+model Media {
+  id        String   @id @default(cuid())
+  mime      String
+  bytes     Bytes
+  width     Int
+  height    Int
+  size      Int
+  createdAt DateTime @default(now())
+}
+
+/// A consultation request from the contact form.
+model Inquiry {
+  id          String        @id @default(cuid())
+  createdAt   DateTime      @default(now())
+  name        String
+  email       String
+  projectType String
+  budget      String
+  timeline    String        @default("")
+  message     String        @default("")
+  status      InquiryStatus @default(NEW)
+  sample      Boolean       @default(false)
+
+  @@index([status, createdAt])
+}

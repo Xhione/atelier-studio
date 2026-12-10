@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Warm paper and ink. Colour comes from the photographs, not from the interface. */
+  --color-paper: #f3efe8;
+  --color-paper-2: #ebe5db;
+  --color-sand: #ddd3c4;
+  --color-line: #d6cdbf;
+  --color-ink: #1b1915;
+  --color-ink-soft: #6b655b;
+  --color-clay: #9c6b48;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  scroll-behavior: smooth;
+}
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+/* ---------- motion (only when JavaScript is on, so content is never hidden) ---------- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 1s var(--ease-soft),
+    transform 1.1s var(--ease-soft);
+  transition-delay: var(--d, 0ms);
+}
+.js .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+.js .reveal-img {
+  clip-path: inset(10% 6% 10% 6%);
+  transition: clip-path 1.4s var(--ease-soft);
+  transition-delay: var(--d, 0ms);
+}
+.js .reveal-img.in {
+  clip-path: inset(0 0 0 0);
+}
+.js .reveal-img img {
+  transform: scale(1.14);
+  transition: transform 1.8s var(--ease-soft);
+  transition-delay: var(--d, 0ms);
+}
+.js .reveal-img.in img {
+  transform: scale(1);
+}
+
+/* Headline lines rise from behind a mask */
+@keyframes rise {
+  from {
+    transform: translateY(108%);
+  }
+  to {
+    transform: none;
+  }
+}
+.line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+.line > span {
+  display: block;
+  animation: rise 1.3s var(--ease-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fade-in {
+  animation: fade-in 1.1s var(--ease-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.16);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.settle {
+  animation: settle 2.6s var(--ease-soft) both;
+}
+
+@keyframes ping-soft {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+.ping-soft {
+  animation: ping-soft 2.4s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js .reveal,
+  .js .reveal-img,
+  .js .reveal-img img,
+  .line > span,
+  .fade-in,
+  .settle {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  .ping-soft {
+    animation: none;
+  }
+}
