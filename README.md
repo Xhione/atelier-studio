@@ -2,6 +2,8 @@
 
 A calm, editorial website for an interior architecture studio, with a simple admin panel where the studio adds projects and uploads photos from a phone. **Demo project for a fictional studio.**
 
+**Live demo:** https://atelier-studio-interiors.vercel.app · **Admin:** [/admin](https://atelier-studio-interiors.vercel.app/admin) (press “Try the live demo”, no password)
+
 ## What the client gets
 
 - **Website**: home page with photo hotspots, project list with category filter, a case-study page for every project, a consultation form.
