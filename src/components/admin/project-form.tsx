@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useRef, useState } from "react";
+import { startTransition, useActionState, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ImagePlus, Link2, Loader2, Star, X } from "lucide-react";
 import { saveProject, uploadPhoto, type SaveState } from "@/app/(admin)/admin/project-actions";
 import { input } from "@/components/admin/ui";
@@ -112,7 +112,15 @@ export function ProjectForm({ projectId, initial = EMPTY }: { projectId: string 
   }
 
   return (
-    <form action={action} className="grid gap-8 lg:grid-cols-[1fr_340px]">
+    <form
+      // Submitting through onSubmit (not the action prop) stops React from clearing what was typed when the server returns an error.
+      onSubmit={(e) => {
+        e.preventDefault();
+        const data = new FormData(e.currentTarget);
+        startTransition(() => action(data));
+      }}
+      className="grid gap-8 lg:grid-cols-[1fr_340px]"
+    >
       <input type="hidden" name="cover" value={cover} />
       <input type="hidden" name="gallery" value={JSON.stringify(gallery)} />
 
@@ -259,8 +267,8 @@ export function ProjectForm({ projectId, initial = EMPTY }: { projectId: string 
             {cover && <span className="absolute right-3 bottom-3 rounded-full bg-paper/90 px-3 py-1 text-xs">Replace</span>}
           </button>
           <input ref={coverRef} type="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden onChange={(e) => e.target.files && addFiles(e.target.files, true).then(() => (e.target.value = ""))} />
-          <p className="mt-2 text-xs text-ink-soft">Or press ★ on a gallery photo.</p>
-          {err.cover && <p className="mt-2 text-sm text-clay">Add a cover photo.</p>}
+          {!err.cover && <p className="mt-2 text-xs text-ink-soft">Or press ★ on a gallery photo.</p>}
+          {err.cover && <p className="mt-2 text-sm font-medium text-clay">{err.cover}</p>}
         </section>
 
         <section className="space-y-4 rounded-2xl border border-line bg-white/70 p-5">

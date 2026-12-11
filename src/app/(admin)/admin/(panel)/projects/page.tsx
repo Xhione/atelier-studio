@@ -7,6 +7,8 @@ import { CATEGORY_LABEL } from "@/lib/projects";
 import { moveProject, restoreSamples, togglePublished } from "../../project-actions";
 import { Badge, PageTitle, Skeleton } from "@/components/admin/ui";
 
+export const metadata = { title: "Projects" };
+
 async function ProjectsPageContent({ searchParams }: PageProps<"/admin/projects">) {
   const viewer = await requireViewer();
   const { restored } = await searchParams;

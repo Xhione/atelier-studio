@@ -6,6 +6,8 @@ import { db } from "@/lib/db";
 import { setInquiryStatus } from "../../project-actions";
 import { Badge, PageTitle, fmtDate, Skeleton } from "@/components/admin/ui";
 
+export const metadata = { title: "Requests" };
+
 const TABS = [
   { key: "NEW", label: "New" },
   { key: "REPLIED", label: "Replied" },

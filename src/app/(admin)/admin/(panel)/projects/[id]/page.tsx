@@ -9,6 +9,8 @@ import { ProjectForm } from "@/components/admin/project-form";
 import { PageTitle, Skeleton } from "@/components/admin/ui";
 import { ConfirmButton } from "@/components/admin/confirm-button";
 
+export const metadata = { title: "Edit project" };
+
 async function EditProjectPageContent({ params, searchParams }: PageProps<"/admin/projects/[id]">) {
   await requireViewer();
   const [{ id }, { created }] = await Promise.all([params, searchParams]);

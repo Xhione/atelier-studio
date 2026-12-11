@@ -4,6 +4,8 @@ import { requireViewer } from "@/lib/admin";
 import { ProjectForm } from "@/components/admin/project-form";
 import { PageTitle, Skeleton } from "@/components/admin/ui";
 
+export const metadata = { title: "New project" };
+
 async function NewProjectPageContent() {
   await requireViewer();
   return (

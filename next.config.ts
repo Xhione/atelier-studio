@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
   experimental: {
     // Photos are resized in the browser before upload, so 4 MB is plenty (Vercel's request limit is 4.5 MB).
     serverActions: { bodySizeLimit: "4mb" },
+    // One styled 404 for addresses that match no page (the site and the admin have separate root layouts).
+    globalNotFound: true,
   },
   serverExternalPackages: ["pg", "@prisma/adapter-pg", "sharp"],
   turbopack: {

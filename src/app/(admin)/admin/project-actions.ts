@@ -50,13 +50,14 @@ export async function saveProject(projectId: string | null, _prev: SaveState, fo
   if (!parsed.success) {
     const fieldErrors: Record<string, string> = {};
     for (const issue of parsed.error.issues) fieldErrors[String(issue.path[0])] ??= issue.message;
-    return { error: "Please check the highlighted fields.", fieldErrors };
+    const list = Object.values(fieldErrors);
+    return { error: list.length === 1 ? list[0] : `Please fix ${list.length} things: ${list.join(" ")}`, fieldErrors };
   }
 
   const data = { ...parsed.data, slug: slugify(parsed.data.slug || parsed.data.title) };
-  if (!data.slug) return { error: "Please check the highlighted fields.", fieldErrors: { slug: "Use letters or numbers." } };
+  if (!data.slug) return { error: "The web address needs letters or numbers.", fieldErrors: { slug: "Use letters or numbers." } };
   const clash = await db.project.findFirst({ where: { slug: data.slug, NOT: projectId ? { id: projectId } : undefined }, select: { id: true } });
-  if (clash) return { error: "Please check the highlighted fields.", fieldErrors: { slug: "Another project already uses this address." } };
+  if (clash) return { error: "Another project already uses this web address.", fieldErrors: { slug: "Another project already uses this address." } };
 
   if (projectId) {
     const res = await db.project.updateMany({ where: { id: projectId }, data });

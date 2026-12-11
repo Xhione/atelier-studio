@@ -45,7 +45,7 @@ export const projectSchema = z.object({
   scope: clean(120).optional().default(""),
   summary: clean(300).pipe(z.string().min(10, "Write a short summary (10+ characters).")),
   story: clean(6000).optional().default(""),
-  cover: imageUrl,
+  cover: z.string().trim().min(1, "Add a cover photo.").pipe(imageUrl),
   gallery: z.array(imageUrl).max(12, "Up to 12 gallery photos."),
   published: z.boolean(),
 });

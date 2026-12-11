@@ -6,6 +6,8 @@ import { db } from "@/lib/db";
 import { CATEGORY_LABEL } from "@/lib/projects";
 import { Badge, Card, PageTitle, fmtDate, Skeleton } from "@/components/admin/ui";
 
+export const metadata = { title: "Overview" };
+
 const daysAgo = (n: number) => new Date(Date.now() - n * 86_400_000);
 
 async function OverviewContent() {
@@ -44,8 +46,8 @@ async function OverviewContent() {
         ))}
       </div>
 
-      <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-        <section>
+      <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+        <section className="min-w-0">
           <div className="mb-4 flex items-baseline justify-between">
             <h2 className="font-serif text-3xl">Latest requests</h2>
             <Link href="/admin/inquiries" className="text-sm text-ink-soft hover:text-ink">
@@ -70,7 +72,7 @@ async function OverviewContent() {
           </Card>
         </section>
 
-        <section>
+        <section className="min-w-0">
           <div className="mb-4 flex items-baseline justify-between">
             <h2 className="font-serif text-3xl">Recently edited</h2>
             <Link href="/admin/projects" className="text-sm text-ink-soft hover:text-ink">
